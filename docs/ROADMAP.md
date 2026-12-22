@@ -3,7 +3,7 @@
 ## M0 — Research & Architecture
 Goal: establish a coherent product and technical design before implementation.
 
-Status: accepted by the owner. M1 awaits separate authorization.
+Status: accepted by the owner. The owner separately authorized M1.
 
 - [x] Product vision, users, boundaries, and use cases.
 - [x] Functional and non-functional requirements.
@@ -21,6 +21,8 @@ Exit criteria: design documents are consistent, key risks are addressed, and M1 
 
 ## M1 — Project Foundation
 Goal: establish a maintainable Python and CLI foundation.
+
+Status: active. [Local development and verification commands](../README.md#run-the-quality-checks). A GitHub Quality run on the M1 changes is still pending verification.
 
 - [ ] Initialize package with uv and `src/` layout.
 - [ ] Add CLI entrypoint and help.

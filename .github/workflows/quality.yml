@@ -7,8 +7,6 @@ on:
 jobs:
   quality:
     runs-on: ubuntu-latest
-    env:
-      CYGNUS_PHASE: M0
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -16,6 +14,7 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@v5
         with:
+          version: "0.14.0"
           enable-cache: true
 
       - name: Set up Python
@@ -24,31 +23,13 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: uv sync --extra dev
+        run: uv sync --locked --extra dev
 
       - name: Ruff
-        run: uv run ruff check .
+        run: uv run --no-sync ruff check .
 
       - name: Mypy
-        run: uv run mypy src
-
-      # Remove the M0 exception when M1 introduces the first foundation tests.
-      - name: Determine Pytest requirement
-        id: pytest_gate
-        shell: bash
-        run: |
-          tracked_test_files="$(git ls-files -- tests ':(exclude,glob)tests/**/.gitkeep')"
-          if [[ "$CYGNUS_PHASE" == "M0" && -z "$tracked_test_files" ]]; then
-            echo "required=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "required=true" >> "$GITHUB_OUTPUT"
-          fi
+        run: uv run --no-sync mypy src tests
 
       - name: Pytest
-        if: steps.pytest_gate.outputs.required == 'true'
-        run: uv run pytest
-
-      - name: Report M0 test status
-        if: steps.pytest_gate.outputs.required == 'false'
-        run: |
-          echo "No tests yet in M0. Pytest was not run." | tee -a "$GITHUB_STEP_SUMMARY"
+        run: uv run --no-sync pytest

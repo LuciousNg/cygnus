@@ -1,6 +1,6 @@
 # M0 Checklist
 
-The owner accepted the M0 design and the decisions below. The checkboxes record design acceptance. Runtime verification remains at M1–M5. Separate authorization to begin M1 is pending.
+The owner accepted the M0 design and separately authorized M1. Runtime verification remains at M1–M5.
 
 ## Evidence by checklist item
 
@@ -29,9 +29,9 @@ The owner accepted the M0 design and the decisions below. The checkboxes record 
 | Repository structure accepted | Accepted | [Source layout](MODULE_DESIGN.md#proposed-source-layout), [package metadata](../pyproject.toml) | Verify installed entrypoint in M1. |
 | ADRs reviewed and accepted | Accepted | [Decision register](#owner-decisions) | ADRs 0001–0004 are Accepted. The owner accepted ADR 0004 before closing M0. |
 | M1-M5 acceptance criteria accepted | Accepted | [Milestone exit evidence](ROADMAP.md#evidence-required-at-each-milestone-exit) | Collect evidence at each respective milestone. |
-| No unresolved foundational decision blocks M1 | Accepted | [M0 blockers and deferred evidence](#m0-blockers-and-deferred-evidence) | The remaining gate is separate authorization to begin M1. |
+| No unresolved foundational decision blocks M1 | Accepted | [M0 blockers and deferred evidence](#m0-blockers-and-deferred-evidence) | The owner granted separate authorization to begin M1. |
 | M0 accepted by project owner | Accepted | [Decision register](#owner-decisions), [M0 exit decision](#m0-exit-decision) | Owner acceptance recorded in this checklist. |
-| Explicit authorization received to begin M1 | Pending owner authorization | [M0 exit decision](#m0-exit-decision), [M1 scope](ROADMAP.md#m1--project-foundation) | Receive separate authorization after M0 is accepted. |
+| Explicit authorization received to begin M1 | Authorized | [M0 exit decision](#m0-exit-decision), [M1 scope](ROADMAP.md#m1--project-foundation) | The owner authorized M1 after accepting M0. |
 
 ## Owner decisions
 
@@ -47,7 +47,7 @@ The owner accepted the M0 design and the decisions below. The checkboxes record 
 
 The owner resolved the design decisions above and accepted M0. No foundational design decision remains open. Provider/time-budget defaults and initial CI enforcement belong to M1. Provider compatibility belongs to M2. Sandbox and patch enforcement belong to M3, publication behavior to M4, and measured product results and retention to M5. These future checks do not count as missing M0 runtime evidence.
 
-[CI findings](M0_CI_FINDINGS.md) record the historical failure and the M0-only workflow correction in c4d4831. This review did not verify a GitHub run at that commit. A passing required Quality run with real tests remains M1 exit evidence. M1 requires separate owner authorization.
+[CI findings](M0_CI_FINDINGS.md) record the historical failure and the M0-only workflow correction in c4d4831. A passing required Quality run with real tests remains M1 exit evidence.
 
 ## Product
 - [x] Product vision and target users approved.
@@ -85,4 +85,4 @@ The owner resolved the design decisions above and accepted M0. No foundational d
 
 ## M0 exit decision
 - [x] M0 accepted by project owner.
-- [ ] Explicit authorization received to begin M1.
+- [x] Explicit authorization received to begin M1.

@@ -27,6 +27,7 @@ dist/
 Thumbs.db
 
 # Local application data
+/.cygnus.yml
 .cygnus/
 .cygnus-data/
 *.sqlite

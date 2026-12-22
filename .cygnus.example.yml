@@ -1,23 +1,25 @@
 # Copy to .cygnus.yml for local use.
-# Never commit credentials or secrets in this file.
+# Keep credentials outside YAML. Replace the example model identifier before live use.
 
 llm:
   provider: anthropic
-  model: CHANGE_ME
+  model: your-anthropic-model
+  timeout_seconds: 30
+  call_budget: 3
+  max_output_tokens: 1024
   fallback:
     enabled: false
-    provider: openai
-    model: CHANGE_ME
+    # To opt in, set enabled to true and name both a provider and a model.
 
 github:
-  # Repository can be supplied as owner/name or through CLI options.
-  default_repository: ""
+  default_repository: null  # Optional owner/name
 
 agent:
   max_retries: 2
   confidence_threshold: 0.75
 
 sandbox:
+  # Reserved for M3. M1 does not run these commands or start a sandbox.
   runtime: docker
   network_enabled: false
   timeout_seconds: 600
@@ -26,7 +28,7 @@ sandbox:
 
 validation:
   commands:
-    - "pytest"
+    - ["/usr/local/bin/python", "-m", "pytest"]
 
 storage:
   database_path: ".cygnus/runs.sqlite3"

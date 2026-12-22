@@ -63,12 +63,12 @@ Require every authorized check to pass under verified controls and require a dur
 
 #### Sample configuration follow-up
 
-[The current sample](../.cygnus.example.yml) is scaffolding. Synchronize it in M3 alongside sandbox enforcement.
+[The current sample](../.cygnus.example.yml) supports M1 configuration checks. Complete the execution-specific pieces in M3 alongside sandbox enforcement.
 
 | Current sample | Required M3 update |
 |---|---|
 | Header suggests copying beside the checkout | Document the trusted config location outside the target checkout for validation plans. |
-| `validation.commands` contains scalar `pytest` | Use a list of argv lists with an absolute executable path matching the vetted image. Reject scalar commands and document direct execution. |
+| `validation.commands` is a list of argv lists with absolute Linux executable paths | Verify the configured paths against the vetted image and enforce direct execution. |
 | `runtime: docker` | Document the supported VM/Engine profile and require a preloaded image digest. Nonzero UID/GID, confinement, filesystem and credential rules are mandatory profile requirements. |
 | `network_enabled: false` | Document the fixed offline policy and reject `true` for this profile. |
 | `timeout_seconds: 600`, `memory_limit: "2g"`, `cpus: 2` | State per-attempt units and scope. Document swap, PID, input, scratch, guest disk, output and cleanup controls, including which are fixed by policy. |

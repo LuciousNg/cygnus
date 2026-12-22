@@ -10,10 +10,7 @@ dependencies = [
     "typer",
     "rich",
     "pydantic>=2",
-    "langgraph",
-    "litellm",
-    "httpx",
-    "docker",
+    "PyYAML>=6.0.2,<7",
     "structlog",
 ]
 
@@ -23,13 +20,14 @@ dev = [
     "pytest-cov",
     "ruff",
     "mypy",
+    "types-PyYAML>=6.0.12,<7",
 ]
 
 [project.scripts]
 cygnus = "cygnus.cli.main:app"
 
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling==1.33.0"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]

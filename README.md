@@ -28,7 +28,34 @@ Cygnus does not automatically merge changes.
 
 ## Initial interface
 
-The primary interface is a local CLI. GitHub Actions integration will be added after the core CLI and repair workflow are established.
+M1 provides an installed CLI that checks local configuration. It reads the selected YAML file and checks its structure, types and provider settings. Live provider calls, GitHub integration and repair execution are planned for later milestones.
+
+## Install and check configuration
+
+Use Python 3.12 or later and [uv](https://docs.astral.sh/uv/getting-started/installation/). Run these commands from the repository root to install from the lockfile and check the example configuration.
+
+```sh
+uv sync --locked
+uv run --no-sync cygnus --help
+uv run --no-sync cygnus config validate --config .cygnus.example.yml
+```
+
+Copy `.cygnus.example.yml` to `.cygnus.yml` to use the default path, or pass another path with `--config` (`-c`). Keep credentials out of YAML. The validator needs no API keys. Model identifiers are checked for syntax. Provider/model compatibility is qualified in M2.
+
+The provider defaults are a 30-second request timeout, three total calls including retries and fallback, and a 1,024-token output limit. Choose `anthropic`, `openai`, or `gemini` and set its model identifier. Fallback is disabled by default. To enable it, set `llm.fallback.enabled` to true and supply its provider and model. M1 validates these settings without dispatching requests.
+
+`config validate` exits with code 0 for valid input and code 2 for a configuration error. It prints a fixed error code and a next step on failure. The start and finish events on stderr are JSON lines with the same run ID. A failed check also prints the human-readable error on stderr. Events omit file paths, configuration values and environment contents.
+
+## Run the quality checks
+
+```sh
+uv sync --locked --extra dev
+uv run --no-sync ruff check .
+uv run --no-sync mypy src tests
+uv run --no-sync pytest
+```
+
+The tests exercise the installed CLI, YAML validation, log safety and the provider contract with a fake provider.
 
 ## Planned technology
 
@@ -46,8 +73,6 @@ The primary interface is a local CLI. GitHub Actions integration will be added a
 
 ## Project status
 
-**M0 Research & Architecture accepted. M1 awaits separate owner authorization.**
-
-The repository currently contains project documentation and implementation scaffolding. Application behavior has not been implemented yet.
+**M1 — Project Foundation.** M0 is accepted and the owner has authorized M1. See the [roadmap](docs/ROADMAP.md) for milestone exit evidence.
 
 See `docs/` for requirements, architecture, security, module design, and roadmap.
