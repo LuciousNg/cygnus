@@ -46,8 +46,8 @@ flowchart TD
 | Read evidence | Verified run and attempt | Bounded screened excerpts with stable excerpt IDs, job identifiers and truncation markers, or a safe evidence/policy outcome. |
 | Diagnose | Screened excerpts, permitted source context and screened validation feedback | Screened structured diagnosis, insufficient evidence or a typed policy failure. M2 ends with the local report. |
 | Generate patch | Validated diagnosis and bounded source context from the verified SHA | Unified diff associated with the diagnosis and full SHA. Enabled from M3. |
-| Check patch | Candidate diff, base snapshot and resolved policy | Approved local candidate or terminal policy rejection. |
-| Validate | Checked candidate and locally authorized validation plan | Per-command results and cleanup status. Passed checks and successful cleanup produce a validated result. Eligible check failures may return to Diagnose. |
+| Check patch | Candidate diff, verified base and resolved policy | Frozen candidate with exact diff digest, actual manifest and result tree, or terminal rejection. [Patch lifecycle](PATCH_LIFECYCLE.md#state-transitions) |
+| Validate | Frozen candidate's verified read-only snapshot and locally authorized validation plan | Outcomes bound to the candidate and plan. Passing checks, source integrity, confirmed cleanup and VM disposal, and durable persistence are required for M4 handoff. Eligible check failures may return to Diagnose. |
 | Report | Outcome, bounded evidence and attempt summaries | Durable local report for successful and failed runs. A validated result may await publication. |
 | Publish | Validated result, exact publication target and explicit approval for this invocation | Scoped commit, initial repair ref and PR after the corresponding checks. Return PR identity or a typed publication outcome. [Publication sequence](GITHUB_INTEGRATION.md#publication-sequence) |
 
@@ -61,7 +61,7 @@ Each node returns a typed result. The coordinator owns transitions, counters and
 |---|---|
 | Identity | `run_id`, run-owning repository ID and slug, workflow run ID and attempt number, event, head repository ID when available, origin ref when proved, and CI head SHA. Identity is immutable once resolved. |
 | Evidence and diagnosis | Bounded excerpt references. Diagnosis includes summary, likely cause, evidence references, affected components, confidence in [0, 1] and a suggested next action. Validate evidence references against the supplied excerpts. Missing evidence or confidence below the configured threshold yields `insufficient_evidence`. |
-| Repair | Candidate artifact reference and digest, patch base SHA, policy revision, validation plan and durable result identities. The result belongs to one exact candidate, base and plan. |
+| Repair | Exact diff artifact reference and digest, patch base SHA, applied manifest, result tree, policy revision, and plan/result identities. [Candidate identity and validation binding](PATCH_LIFECYCLE.md#candidate-identity-and-validation-binding) |
 | Control | Current stage, workflow outcome, repair attempts used and limit, elapsed time and typed error history. Each repair attempt starts from the verified base snapshot. |
 | Publication | Approved PR base ref and expected SHA, repair ref and scoped head commit SHA when known, approval scope for the current invocation, write intents, operation state and PR identifier. Changes to approved inputs invalidate the approval. [Approval binding](GITHUB_INTEGRATION.md#publication-approval) |
 
@@ -94,7 +94,7 @@ Represent failures with typed categories, such as:
 - github_write
 - approval_required
 
-Keep transport retries separate from repair attempts. A transient provider or read error may be retried within its call and run limits. Only a completed validation check with a nonzero exit and usable evidence can trigger another repair attempt. `agent.max_retries` counts repair attempts after the first candidate. Invalid model output, policy rejection, insufficient evidence, sandbox failure, cancellation and exhaustion stop the repair loop. Publication uses reconciliation before repeating an ambiguous write.
+Keep transport retries separate from repair attempts. A transient provider or read error may be retried within its call and run limits. Only an ordinary completed nonzero check with usable screened evidence, confirmed attempt cleanup and remaining budget can trigger a new full diff against the same base. `agent.max_retries` counts repair attempts after the first candidate. [Repair transitions](PATCH_LIFECYCLE.md#state-transitions) · [Publication reconciliation](GITHUB_INTEGRATION.md#partial-and-ambiguous-outcomes)
 
 ## State persistence
 

@@ -81,9 +81,7 @@ Require every authorized check to pass under verified controls and require a dur
 
 ## Proposed patch and validation contract
 
-1. Bind each unified diff to the verified base SHA and diagnosis. Bound diff bytes, file count and changed lines. Initially support regular text-file edits, additions and deletions inside explicitly approved paths. Reject binary patches, renames, mode changes, symlinks, submodules and changes to workflow or Cygnus policy files.
-2. Check every old and new patch path, including parent directories for new files. Reject ambiguous paths, paths outside the allowed scope, and paths that resolve outside the disposable root. Apply using Git's patch check and verify the resulting change manifest against the checked paths and permitted file types.
-3. Validate the checked patch under the [sandbox policy](#sandbox). Return command exit codes or a typed refusal, timeout, resource, startup, cleanup or cancellation outcome. Screen bounded output before persistence or reuse.
+Apply the [patch lifecycle checks](PATCH_LIFECYCLE.md#checks-before-and-after-apply) to the exact diff, its old and new paths, the actual post-apply manifest and the staged snapshot. Deny any discrepancy or screening failure before validation. Verify source integrity under the [sandbox policy](#sandbox) and keep scratch changes outside the candidate. M4 must rebuild and match the validated manifest and tree before creating the approved commit. [Handoff and reconstruction](PATCH_LIFECYCLE.md#m3-handoff-and-m4-reconstruction)
 
 ## M3 verification matrix
 

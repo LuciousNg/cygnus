@@ -7,7 +7,7 @@ The documents below are ready for design review. Checkboxes record review and ac
 | Product and scope | [Product definition](PRODUCT.md), [requirements](REQUIREMENTS.md) |
 | Workflow, state and dependency boundaries | [Architecture](ARCHITECTURE.md), [module contracts](MODULE_DESIGN.md) |
 | Provider and stack | [Provider contract](MODULE_DESIGN.md#llm-provider), [technology stack](TECH_STACK.md) |
-| Patch safety | [Security design](SECURITY.md) |
+| Patch lifecycle and safety | [State transitions](PATCH_LIFECYCLE.md#state-transitions), [candidate identity](PATCH_LIFECYCLE.md#candidate-identity-and-validation-binding), [acceptance cases](PATCH_LIFECYCLE.md#m3-and-m4-acceptance-cases), [decisions to review](PATCH_LIFECYCLE.md#decisions-to-review), [security design](SECURITY.md#patch-safety) |
 | Data flow and screening | [Destination matrix](DATA_HANDLING.md#allowed-destinations), [boundary checks](DATA_HANDLING.md#screening-at-each-boundary), [fallback authorization](DATA_HANDLING.md#fallback-authorization), [M2–M5 verification scenarios](DATA_HANDLING.md#milestone-verification-scenarios) |
 | GitHub milestone scope and approval | [M2/M4 behavior matrix](GITHUB_INTEGRATION.md#m2-and-m4-scope), [permissions](GITHUB_INTEGRATION.md#github-permissions), [approval and publication](GITHUB_INTEGRATION.md#publication-approval), [acceptance scenarios](GITHUB_INTEGRATION.md#m2-and-m4-acceptance-scenarios) |
 | Initial sandbox profile | [Proposed ADR 0004 and alternatives](adr/0004-disposable-sandbox.md), [refusal and publication gates](SECURITY.md#refusal-and-publication-gates), [sample configuration follow-up](SECURITY.md#sample-configuration-follow-up) |

@@ -61,10 +61,10 @@ src/cygnus/
 |---|---|---|
 | CI reader | Repository selector and run ID → verified run identity and screened evidence or typed failure | GitHub adapter owns HTTP, credentials and bounded raw capture. Evidence handling owns normalization and screening before workflow admission. [GitHub integration](GITHUB_INTEGRATION.md) · [Screening boundaries](DATA_HANDLING.md#screening-at-each-boundary) |
 | LLM provider | Provider-neutral request → validated structured value and usage, or typed error | Provider adapter owns vendor translation. Core owns diagnosis and patch policy. |
-| Patch workspace | Immutable base and checked diff → disposable workspace and applied change manifest | Git adapter owns Git operations. Core owns scope decisions. |
-| Sandbox runner | Disposable workspace reference, locally authorized command arguments and limits → command outcomes, bounded screened output and cleanup status | Sandbox owns lifecycle and screens capture on the trusted worker before handoff. Docker adapter owns runtime translation. |
+| Patch workspace | Verified base and exact checked diff → applied manifest, full result tree and matching snapshot | Git adapter measures the resulting index and workspace. Core owns scope decisions. [Pre- and post-apply checks](PATCH_LIFECYCLE.md#checks-before-and-after-apply) |
+| Sandbox runner | Verified snapshot reference and immutable locally authorized plan → bound command outcomes, screened output and cleanup status | Sandbox verifies read-only input and source integrity, owns attempt cleanup and screens capture. Docker adapter owns runtime translation. |
 | Run store | Run state, transition and artifact metadata → durable record or typed storage error | SQLite adapter owns transactions. Application owns state transitions. |
-| PR publisher | Validated candidate identity, approved target and publication record → PR identity or typed failure | Application owns approval and reconciliation decisions. Git and GitHub adapters own external writes. |
+| PR publisher | Durable eligible candidate and result, approved target and publication record → PR identity or typed failure | Application owns approval, reconstruction checks and reconciliation decisions. Git and GitHub adapters own mechanics. [M3 handoff and M4 reconstruction](PATCH_LIFECYCLE.md#m3-handoff-and-m4-reconstruction) |
 
 ### LLM provider
 
