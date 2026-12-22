@@ -1,6 +1,6 @@
 # ADR 0003: Require human approval before publication
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-22
 
 ## Context

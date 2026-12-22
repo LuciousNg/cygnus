@@ -46,7 +46,7 @@ The primary interface is a local CLI. GitHub Actions integration will be added a
 
 ## Project status
 
-**Current phase: M0 — Research & Architecture**
+**M0 Research & Architecture accepted. M1 awaits separate owner authorization.**
 
 The repository currently contains project documentation and implementation scaffolding. Application behavior has not been implemented yet.
 

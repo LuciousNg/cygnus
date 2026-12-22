@@ -37,5 +37,5 @@ Cygnus is an AI-powered CI/CD repair agent. It diagnoses failed CI runs, propose
 - Use `docs/adr/` for significant architecture decisions.
 
 ## Current phase
-The project is in M0: Research & Architecture.
-No application code should be implemented until M0 acceptance criteria are met and the user authorizes M1.
+M0 Research & Architecture has been accepted. M1 has not started.
+Do not implement application code until the user explicitly authorizes M1.

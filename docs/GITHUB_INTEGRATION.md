@@ -1,6 +1,6 @@
 # GitHub integration design
 
-Proposed for M0 review. The initial integration targets GitHub.com. M2 uses read-only credentials and ends with a local diagnosis or a report of why diagnosis could not finish. M4 adds publication for eligible validated repairs under [ADR 0003](adr/0003-human-approved-pr.md).
+This document records the accepted M0 GitHub design. The initial integration targets GitHub.com. M2 uses read-only credentials and ends with a local diagnosis or a report of why diagnosis could not finish. M4 adds publication for eligible validated repairs under [ADR 0003](adr/0003-human-approved-pr.md).
 
 ## M2 and M4 scope
 

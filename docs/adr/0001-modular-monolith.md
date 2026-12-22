@@ -1,6 +1,6 @@
 # ADR 0001: Use a Modular Monolith
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-22
 
 ## Context

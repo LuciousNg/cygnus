@@ -1,6 +1,6 @@
 # Data handling and sensitive-data screening
 
-Proposed for M0 review. This document is the source of truth for what Cygnus may read, send, store and display. [ADR 0004](adr/0004-disposable-sandbox.md) governs execution and [ADR 0003](adr/0003-human-approved-pr.md) governs publication authority.
+This policy was accepted in M0. This document is the source of truth for what Cygnus may read, send, store and display. [ADR 0004](adr/0004-disposable-sandbox.md) governs execution and [ADR 0003](adr/0003-human-approved-pr.md) governs publication authority.
 
 ## Allowed destinations
 

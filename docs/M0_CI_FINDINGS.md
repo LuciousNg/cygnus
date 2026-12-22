@@ -17,8 +17,8 @@ The step names and commands below were checked against `.github/workflows/qualit
 
 Pytest exit code 5 means no tests were collected. The empty test scaffold explains the verified failure. The run also displayed non-fatal Node runtime and uv cache-key warnings. [Pytest exit codes](https://docs.pytest.org/en/stable/reference/exit-codes.html) · [Failing log line](https://github.com/LuciousNg/cygnus/actions/runs/50986697500/job/157407297062#step:8:22)
 
-## One proposed correction
+## Workflow correction
 
-In a separately authorized workflow change, make the Pytest gate explicitly phase-aware. During M0, skip starting Pytest under an explicit M0 condition and display `No tests yet in M0` as a separate job step or summary. Keep dependency installation, Ruff and mypy required. In the M1 change that introduces the first meaningful foundation tests, remove the M0-only condition and require the normal `uv run pytest` step. Zero collection and any other nonzero test outcome then fail the gate. This preserves honest test status without altering exit codes or adding placeholder tests.
+Commit `c4d4831` makes the Pytest gate phase-aware. During M0, the workflow skips Pytest when the tracked test scaffold contains only `.gitkeep` files and states that no tests were run. Dependency installation, Ruff and mypy remain required. In the M1 change that introduces the first meaningful foundation tests, remove the M0-only condition and require the normal `uv run pytest` step. Zero collection and any other nonzero test outcome then fail the gate. This preserves honest test status without altering exit codes or adding placeholder tests.
 
-No workflow changes or run reruns were performed during M0 review. The findings describe the observed run only.
+The verified failure describes run #6 only. No GitHub run at the workflow correction commit was verified during M0 closeout.

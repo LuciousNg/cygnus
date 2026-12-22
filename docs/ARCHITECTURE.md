@@ -23,7 +23,7 @@ flowchart LR
 
 ## Workflow
 
-The workflow and contracts below are proposed for M0 review. Milestones implement the stages in order.
+The workflow and contracts below are part of the accepted M0 design. Milestones implement the stages in order.
 
 ```mermaid
 flowchart TD

@@ -3,17 +3,19 @@
 ## M0 — Research & Architecture
 Goal: establish a coherent product and technical design before implementation.
 
-- [ ] Product vision, users, boundaries, and use cases.
-- [ ] Functional and non-functional requirements.
-- [ ] Architecture and workflow diagrams.
-- [ ] Agent state and node contracts.
-- [ ] Multi-provider abstraction design.
-- [ ] Patch lifecycle design.
-- [ ] Sandbox and threat model.
-- [ ] GitHub integration and permission model.
-- [ ] Module boundaries and dependency rules.
-- [ ] ADRs for significant decisions.
-- [ ] Acceptance criteria for all milestones.
+Status: accepted by the owner. M1 awaits separate authorization.
+
+- [x] Product vision, users, boundaries, and use cases.
+- [x] Functional and non-functional requirements.
+- [x] Architecture and workflow diagrams.
+- [x] Agent state and node contracts.
+- [x] Multi-provider abstraction design.
+- [x] Patch lifecycle design.
+- [x] Sandbox and threat model.
+- [x] GitHub integration and permission model.
+- [x] Module boundaries and dependency rules.
+- [x] ADRs for significant decisions.
+- [x] Acceptance criteria for all milestones.
 
 Exit criteria: design documents are consistent, key risks are addressed, and M1 can begin without unresolved foundational decisions. See the [M0 review checklist](M0_CHECKLIST.md) for review evidence and owner approval.
 

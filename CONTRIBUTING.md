@@ -2,7 +2,7 @@
 
 ## Current status
 
-Cygnus is in M0 — Research & Architecture. The initial contribution priority is reviewing requirements, architecture, security boundaries, and milestone acceptance criteria.
+The M0 design is accepted. M1 contributions that implement application behavior await explicit owner authorization.
 
 ## Development principles
 

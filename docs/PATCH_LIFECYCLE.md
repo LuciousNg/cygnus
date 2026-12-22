@@ -1,6 +1,6 @@
 # Patch lifecycle and candidate identity
 
-Proposed for M0 review. M3 converts a model-proposed unified diff into a checked candidate and validates a read-only snapshot of its result tree. If validation, cleanup and durable storage succeed, M4 can preview the exact candidate and, after approval, reconstruct the same tree for publication. [ADR 0004](adr/0004-disposable-sandbox.md) and [ADR 0003](adr/0003-human-approved-pr.md) govern execution and publication.
+This document records the accepted M0 patch lifecycle. M3 converts a model-proposed unified diff into a checked candidate and validates a read-only snapshot of its result tree. If validation, cleanup and durable storage succeed, M4 can preview the exact candidate and, after approval, reconstruct the same tree for publication. [ADR 0004](adr/0004-disposable-sandbox.md) and [ADR 0003](adr/0003-human-approved-pr.md) govern execution and publication.
 
 ## State transitions
 
@@ -94,8 +94,8 @@ Future tests use synthetic fixtures. These cases specify expected behavior.
 
 | When | Decision |
 |---|---|
-| M0 | Accept strict byte identity for the approval artifact, the full Git tree and manifest as independent post-image checks, and fresh validation for changed inputs. A semantic match of regenerated diffs is insufficient. |
-| M0 | Accept the handoff and retry boundaries. Only ordinary nonzero checks with screened feedback and successful attempt cleanup can trigger repair. Successful handoff requires source integrity, cleanup, VM disposal and durable binding to the exact plan and candidate. |
+| M0 accepted | Use strict byte identity for the approval artifact, the full Git tree and manifest as independent post-image checks, and fresh validation for changed inputs. A semantic match of regenerated diffs is insufficient. |
+| M0 accepted | Use the specified handoff and retry boundaries. Only ordinary nonzero checks with screened feedback and successful attempt cleanup can trigger repair. Successful handoff requires source integrity, cleanup, VM disposal and durable binding to the exact plan and candidate. |
 | M3 | Qualify supported Git apply and snapshot materialization behavior, supported text encodings, path parsing and exact resource ceilings. Choose concrete artifact format, reference layout, integrity checks and durable recovery protocol. |
 | M4 | Specify the safe complete preview renderer, scoped commit construction, and recovery checks for the recorded commit and publication intents. The existing GitHub scope and approval boundary apply. |
 
