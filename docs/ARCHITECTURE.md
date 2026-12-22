@@ -12,38 +12,60 @@ Use a modular monolith with explicit boundaries. A single Python application is 
 4. Adapters: LLM providers, GitHub, Git, Docker, and storage.
 5. Infrastructure: configuration, logging, and runtime support.
 
+```mermaid
+flowchart LR
+    CLI[CLI] --> App[Application use cases]
+    App --> Core[Core workflow and policies]
+    App --> Ports[Adapter interfaces]
+    Adapters[GitHub, Git, LLM, sandbox and storage adapters] -. implement .-> Ports
+    App --> Runtime[Config and observability]
+```
+
 ## Workflow
 
-1. Start a run from the CLI.
-2. Resolve and validate repository and workflow-run identity.
-3. Fetch CI metadata and logs.
-4. Sanitize logs and remove likely secrets.
-5. Diagnose failure using the selected LLM provider.
-6. Validate structured diagnosis.
-7. Generate a unified diff.
-8. Validate patch paths and scope.
-9. Apply patch in a disposable workspace.
-10. Execute configured validation commands in a restricted sandbox.
-11. If validation fails and retry budget remains, feed bounded failure evidence into another diagnosis/patch cycle.
-12. Produce a run report.
-13. With explicit user approval, prepare a branch and create a Pull Request.
+The workflow and contracts below are proposed for M0 review. Milestones implement the stages in order.
+
+```mermaid
+flowchart TD
+    A[Resolve failed CI attempt] --> B[Fetch and sanitize logs]
+    B --> C[Produce validated diagnosis]
+    C --> D{Repair in scope and evidence sufficient?}
+    D -->|No| R[Record report and outcome]
+    D -->|Yes| E[Generate and check diff]
+    E --> F[Apply and validate in disposable workspace]
+    F -->|Retryable check failure with budget| C
+    F -->|Checks passed| G[Persist validated result and report]
+    E -->|Policy rejection| R
+    F -->|Other failure| R
+    G -->|Separate explicit approval| H[Recheck target and publish PR]
+```
+
+| Node | Validated input | Output or transition |
+|---|---|---|
+| Resolve | User-selected repository and run ID | Immutable repository ID, run ID, attempt number, event, head ref and full head SHA. Stop if identity or eligibility checks fail. |
+| Read evidence | Verified run and attempt | Bounded redacted excerpts with stable excerpt IDs, job identifiers and truncation markers. Missing usable evidence produces a report. |
+| Diagnose | Excerpts, permitted source context and prior redacted validation feedback | Structured diagnosis or insufficient-evidence outcome. M2 ends with this report. |
+| Generate patch | Validated diagnosis and bounded source context from the verified SHA | Unified diff associated with the diagnosis and full SHA. Enabled from M3. |
+| Check patch | Candidate diff, base snapshot and resolved policy | Approved local candidate or terminal policy rejection. |
+| Validate | Checked candidate and locally authorized validation plan | Per-command results and cleanup status. Passed checks and successful cleanup produce a validated result. Eligible check failures may return to Diagnose. |
+| Report | Outcome, bounded evidence and attempt summaries | Durable local report for successful and failed runs. A validated result may await publication. |
+| Publish | Validated result, exact publication target and explicit approval | PR identity or a typed publication outcome. Separate use case from M4. |
+
+Any node can terminate with a typed error. The coordinator records the stage and safe error category before returning a report if storage is available.
 
 ## Workflow state
 
-The state should include, at minimum:
-- run_id
-- repository identity
-- workflow_run_id
-- base_commit_sha
-- sanitized log reference or bounded log content
-- diagnosis
-- patch metadata
-- validation attempts
-- retry count and limit
-- current workflow status
-- final report metadata
+Each node returns a typed result. The coordinator owns transitions, counters and persistence. Validate configuration, external responses used by the workflow and model outputs at their boundaries.
 
-Avoid placing API keys, access tokens, or raw secrets in workflow state.
+| State group | Fields and invariants |
+|---|---|
+| Identity | `run_id`, repository ID and slug, workflow run ID and attempt number, event, head ref and `base_commit_sha`. Identity is immutable once resolved. |
+| Evidence and diagnosis | Bounded excerpt references. Diagnosis includes summary, likely cause, evidence references, affected components, confidence in [0, 1] and a suggested next action. Validate evidence references against the supplied excerpts. Missing evidence or confidence below the configured threshold yields `insufficient_evidence`. |
+| Repair | Candidate artifact reference and digest, base SHA, policy revision, validation plan identity and per-attempt results. A validation result belongs to one exact candidate and plan. |
+| Control | Current stage, workflow outcome, repair attempts used and limit, elapsed time and typed error history. Each repair attempt starts from the verified base snapshot. |
+| Publication | Target base ref and SHA, approved candidate digest, operation state, head ref and PR identifier if known. Changes to approved inputs invalidate the approval. |
+
+API credentials and raw logs stay outside workflow state. Model outputs never select executable commands or grant permissions.
 
 ## Important boundaries
 
@@ -69,8 +91,8 @@ Represent failures with typed categories, such as:
 - github_write
 - approval_required
 
-Retry only transient failures. Do not retry policy violations as if they were transient errors.
+Keep transport retries separate from repair attempts. A transient provider or read error may be retried within its call and run limits. Only a completed validation check with a nonzero exit and usable evidence can trigger another repair attempt. `agent.max_retries` counts repair attempts after the first candidate. Invalid model output, policy rejection, insufficient evidence, sandbox failure, cancellation and exhaustion stop the repair loop. Publication uses reconciliation before repeating an ambiguous write.
 
 ## State persistence
 
-Persist run metadata and state transitions in SQLite. Define which data is safe to persist and apply retention limits. Do not persist secrets or unredacted logs by default.
+Persist state transitions, typed outcome, timestamps, provider usage, and safe artifact references in SQLite. Persist bounded redacted evidence only when needed by the report. Keep raw logs, full prompts, credentials and signed log URLs out of SQLite and artifacts. Candidate patches are local sensitive artifacts and are subject to secret screening, access restrictions and retention. A failure to persist a validated candidate prevents publication. Recovery must distinguish an interrupted local run from an ambiguous GitHub write, which requires remote reconciliation. Retention duration and local artifact cleanup UX are implementation decisions for M5.

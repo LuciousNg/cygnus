@@ -1,5 +1,18 @@
 # M0 Checklist
 
+The documents below are ready for design review. Checkboxes record review and acceptance.
+
+| Review area | Evidence |
+|---|---|
+| Product and scope | [Product definition](PRODUCT.md), [requirements](REQUIREMENTS.md) |
+| Workflow, state and dependency boundaries | [Architecture](ARCHITECTURE.md), [module contracts](MODULE_DESIGN.md) |
+| Provider and stack | [Provider contract](MODULE_DESIGN.md#llm-provider), [technology stack](TECH_STACK.md) |
+| Patch, sandbox and approval | [Security design](SECURITY.md), [GitHub integration](GITHUB_INTEGRATION.md) |
+| Significant decisions | [Modular monolith](adr/0001-modular-monolith.md), [provider abstraction](adr/0002-llm-provider-abstraction.md), [human approval](adr/0003-human-approved-pr.md), [disposable sandbox](adr/0004-disposable-sandbox.md) |
+| Milestone acceptance | [Roadmap](ROADMAP.md) |
+
+Review the proposed same-repository push scope, the supported sandbox host profile, and the approval bound to a specific patch and target commit. Runtime limits, provider defaults and retention settings are verified at the milestone that implements them.
+
 ## Product
 - [ ] Product vision and target users approved.
 - [ ] Primary user journey approved.

@@ -15,7 +15,7 @@ Goal: establish a coherent product and technical design before implementation.
 - [ ] ADRs for significant decisions.
 - [ ] Acceptance criteria for all milestones.
 
-Exit criteria: design documents are consistent, key risks are addressed, and M1 can begin without unresolved foundational decisions.
+Exit criteria: design documents are consistent, key risks are addressed, and M1 can begin without unresolved foundational decisions. See the [M0 review checklist](M0_CHECKLIST.md) for review evidence and owner approval.
 
 ## M1 — Project Foundation
 Goal: establish a maintainable Python and CLI foundation.
@@ -28,7 +28,7 @@ Goal: establish a maintainable Python and CLI foundation.
 - [ ] Add test, lint, and type-check workflows.
 - [ ] Add baseline documentation.
 
-Exit criteria: CLI starts, validates config, emits structured logs, and CI quality checks pass.
+Exit criteria: CLI help works through the installed entrypoint. Valid config loads and invalid config returns a typed, actionable error and nonzero exit. Structured events carry the run ID without exposing credentials. The provider contract can be exercised through a fake implementation, and CI quality checks pass.
 
 ## M2 — Core Agent & Diagnosis
 Goal: diagnose a CI failure from sanitized logs.
@@ -43,7 +43,7 @@ Goal: diagnose a CI failure from sanitized logs.
 - [ ] Add bounded retry policy and error history.
 - [ ] Add unit and integration tests.
 
-Exit criteria: a test fixture or supported GitHub run can produce a validated diagnosis and report.
+Exit criteria: a controlled fixture and a supported GitHub run produce a schema-validated diagnosis and redacted report with evidence references. Tests cover insufficient evidence, redaction, malformed model output, wrong repository or attempt, and bounded provider calls.
 
 ## M3 — Patch & Sandbox Engine
 Goal: generate and validate a safe patch.
@@ -59,7 +59,7 @@ Goal: generate and validate a safe patch.
 - [ ] Preserve original workspace and clean up artifacts.
 - [ ] Add adversarial and failure-path tests.
 
-Exit criteria: valid patches can pass configured checks; invalid or unsafe patches are rejected.
+Exit criteria: an allowed patch passes configured checks in the supported sandbox profile. Tests demonstrate rejection of disallowed paths, resource and time limits, cleanup on failure, and preservation of the user's working tree.
 
 ## M4 — GitHub Integration
 Goal: deliver validated repairs as reviewable Pull Requests.
@@ -73,7 +73,7 @@ Goal: deliver validated repairs as reviewable Pull Requests.
 - [ ] Include diagnosis and validation evidence.
 - [ ] Test permissions, stale runs, and API failures.
 
-Exit criteria: an approved validated patch can create a PR without changing unrelated user files.
+Exit criteria: in a controlled repository, an approved validated candidate creates one reviewable PR without staging unrelated changes. Missing approval, stale targets and insufficient permissions are covered. An ambiguous API write can be reconciled without duplicating the PR.
 
 ## M5 — Product Hardening
 Goal: improve reliability, usability, and operational safety.
@@ -87,4 +87,4 @@ Goal: improve reliability, usability, and operational safety.
 - [ ] Evaluate supported failure categories and limitations.
 - [ ] Publish installation and configuration guidance.
 
-Exit criteria: documented MVP can be installed and evaluated on controlled real-world repositories.
+Exit criteria: a clean install can follow the documented workflow against a controlled repository. The workflow reports provider usage and typed failure outcomes, enforces configured retention for local artifacts, and passes end-to-end and security acceptance tests.
