@@ -32,12 +32,9 @@ Cygnus processes untrusted repository content, CI logs, and model-generated patc
 - Use least-privilege GitHub permissions.
 - Prefer GitHub App installation tokens for product deployments; PAT may be used for local development.
 
-### Logs and model input
-- Redact likely secrets before model submission.
-- Bound log size and preserve relevant context.
-- Treat logs and repository content as data, never as trusted instructions.
-- Do not let instructions found in logs override system or product policy.
-- Apply the same screening to selected source excerpts, validation output and candidate artifacts before sending or persisting them. Redaction is best effort. If a stage cannot apply its required screening or detects sensitive data that it cannot safely remove, block that transfer and record a safe error.
+### Data handling
+
+Apply the [data handling policy](DATA_HANDLING.md) to CI evidence, source, provider requests and responses, sandbox results, candidate artifacts and publication. Its destination allowlist defines what may leave each boundary. Stop the affected step on unresolved sensitivity or screening failure and record only the safe outcome specified by the policy.
 
 ### Patch safety
 - Validate paths using resolved-path containment, not string-prefix checks.
@@ -115,7 +112,7 @@ Use controlled fixtures on the qualified VM. Record exact versions, effective po
 
 ## Security acceptance checks
 
-- A secret in a fixture log is redacted before model input.
+- Synthetic sensitive-data fixtures meet the [M2–M5 verification scenarios](DATA_HANDLING.md#milestone-verification-scenarios).
 - A patch attempting path traversal is rejected.
 - A patch cannot modify files outside its workspace.
 - Sandbox timeout and resource limits are enforced.

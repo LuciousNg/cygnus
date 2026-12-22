@@ -59,10 +59,10 @@ src/cygnus/
 
 | Boundary | Inputs and outputs | Ownership |
 |---|---|---|
-| CI reader | Repository selector and run ID → verified run identity and bounded job-log stream | GitHub adapter owns HTTP, credentials and response normalization. Log handling owns redaction and excerpts. See [GitHub integration](GITHUB_INTEGRATION.md). |
+| CI reader | Repository selector and run ID → verified run identity and screened evidence or typed failure | GitHub adapter owns HTTP, credentials and bounded raw capture. Evidence handling owns normalization and screening before workflow admission. [GitHub integration](GITHUB_INTEGRATION.md) · [Screening boundaries](DATA_HANDLING.md#screening-at-each-boundary) |
 | LLM provider | Provider-neutral request → validated structured value and usage, or typed error | Provider adapter owns vendor translation. Core owns diagnosis and patch policy. |
 | Patch workspace | Immutable base and checked diff → disposable workspace and applied change manifest | Git adapter owns Git operations. Core owns scope decisions. |
-| Sandbox runner | Disposable workspace reference, locally authorized command arguments and limits → command outcomes, bounded output and cleanup status | Sandbox owns lifecycle. Docker adapter owns runtime translation. |
+| Sandbox runner | Disposable workspace reference, locally authorized command arguments and limits → command outcomes, bounded screened output and cleanup status | Sandbox owns lifecycle and screens capture on the trusted worker before handoff. Docker adapter owns runtime translation. |
 | Run store | Run state, transition and artifact metadata → durable record or typed storage error | SQLite adapter owns transactions. Application owns state transitions. |
 | PR publisher | Validated candidate identity, approved target and publication record → PR identity or typed failure | Application owns approval and reconciliation decisions. Git and GitHub adapters own external writes. |
 
@@ -72,10 +72,12 @@ The M1 interface defines the contract and validates provider configuration. M2 a
 
 | Type | Required data |
 |---|---|
-| Request | Provider and model from validated config, run ID, bounded messages with roles, response schema, deadline and output limit. No credentials or raw CI logs. |
-| Success | Schema-validated value, actual provider and model, latency, and input/output usage when reported. Missing usage is unknown. |
-| Error | Safe category and optional retry delay. Categories include authentication, unsupported capability, timeout, rate limit, transient upstream failure and invalid structured output. No raw upstream payload. |
+| Request | Internal run ID for correlation, destination from validated config, bounded screened messages with roles, response schema, deadline and output limit. Send only allowlisted request content. The adapter handles authentication separately. |
+| Success | Schema-validated and screened value, actual provider and model, latency, and input/output usage when reported. Missing usage is unknown. |
+| Error | Safe category and optional retry delay. Categories include authentication, unsupported capability, timeout, rate limit, transient upstream failure, invalid structured output and policy denial. Omit raw upstream payloads. |
 
 Prefer native structured output when supported. Other supported models may return a single JSON value which is parsed and validated with the same schema. Unsupported schema capability is explicit. A schema-valid result must still pass domain checks such as evidence reference validation. Provider-specific types and error payloads stay inside adapters.
 
-The routing layer enforces an overall deadline and a bounded call budget across the primary provider and fallback. Each call is counted, including calls that fail or time out. Retry only timeout, rate-limit and transient upstream errors when time and budget remain. A configured fallback may receive the same sanitized request after an eligible primary failure. Enabling fallback explicitly authorizes sending that request to the named provider. Credential errors, policy failures and invalid structured output do not trigger fallback. Exact timeout and call-limit defaults are set during M1 configuration design. Vendor capability and behavioral parity are verified during M2.
+The routing layer enforces an overall deadline and a bounded call budget across the primary provider and fallback. Each call is counted, including calls that fail or time out. Retry only timeout, rate-limit and transient upstream errors when time and budget remain. An explicitly enabled and named fallback may receive the same eligible screened task content after an eligible primary failure, subject to destination authorization and final screening. Credential errors, policy failures and invalid structured output do not trigger fallback. [Fallback authorization and payload limits](DATA_HANDLING.md#fallback-authorization)
+
+Exact timeout and call-limit defaults are set during M1 configuration design. Vendor capability and behavioral parity are verified during M2.

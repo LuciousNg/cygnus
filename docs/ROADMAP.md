@@ -79,7 +79,7 @@ Exit criteria: in a controlled repository, an eligible and approved candidate fr
 Goal: improve reliability, usability, and operational safety.
 
 - [ ] Complete security acceptance tests.
-- [ ] Add provider timeout, rate-limit, and fallback handling.
+- [ ] Harden provider timeout, rate-limit, and fallback handling under failure conditions.
 - [ ] Add storage retention and run inspection.
 - [ ] Add cost and usage reporting.
 - [ ] Add end-to-end tests against controlled repositories.
@@ -88,3 +88,5 @@ Goal: improve reliability, usability, and operational safety.
 - [ ] Publish installation and configuration guidance.
 
 Exit criteria: a clean install can follow the documented workflow against a controlled repository. The workflow reports provider usage and typed failure outcomes, enforces configured retention for local artifacts, and passes end-to-end and security acceptance tests.
+
+The [data handling scenarios](DATA_HANDLING.md#milestone-verification-scenarios) assign screening, fallback, publication and retention checks to M2–M5.

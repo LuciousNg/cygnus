@@ -43,8 +43,8 @@ flowchart TD
 | Node | Validated input | Output or transition |
 |---|---|---|
 | Resolve | User-selected repository and run ID, optionally an attempt number | Immutable CI identity and full head SHA. Record the origin ref when proved. Read-only eligibility and publication eligibility follow the [GitHub scope matrix](GITHUB_INTEGRATION.md#m2-and-m4-scope). |
-| Read evidence | Verified run and attempt | Bounded redacted excerpts with stable excerpt IDs, job identifiers and truncation markers. Missing usable evidence produces a report. |
-| Diagnose | Excerpts, permitted source context and prior redacted validation feedback | Structured diagnosis or insufficient-evidence outcome. M2 ends with this report. |
+| Read evidence | Verified run and attempt | Bounded screened excerpts with stable excerpt IDs, job identifiers and truncation markers, or a safe evidence/policy outcome. |
+| Diagnose | Screened excerpts, permitted source context and screened validation feedback | Screened structured diagnosis, insufficient evidence or a typed policy failure. M2 ends with the local report. |
 | Generate patch | Validated diagnosis and bounded source context from the verified SHA | Unified diff associated with the diagnosis and full SHA. Enabled from M3. |
 | Check patch | Candidate diff, base snapshot and resolved policy | Approved local candidate or terminal policy rejection. |
 | Validate | Checked candidate and locally authorized validation plan | Per-command results and cleanup status. Passed checks and successful cleanup produce a validated result. Eligible check failures may return to Diagnose. |
@@ -65,7 +65,7 @@ Each node returns a typed result. The coordinator owns transitions, counters and
 | Control | Current stage, workflow outcome, repair attempts used and limit, elapsed time and typed error history. Each repair attempt starts from the verified base snapshot. |
 | Publication | Approved PR base ref and expected SHA, repair ref and scoped head commit SHA when known, approval scope for the current invocation, write intents, operation state and PR identifier. Changes to approved inputs invalidate the approval. [Approval binding](GITHUB_INTEGRATION.md#publication-approval) |
 
-API credentials and raw logs stay outside workflow state. Model outputs never select executable commands or grant permissions.
+The application admits only screened, typed values and approved artifact references into workflow state. Raw capture, URLs and credentials stay in their adapters. Model outputs never select executable commands or grant permissions. [Allowed destinations and screening boundaries](DATA_HANDLING.md)
 
 ## Important boundaries
 
@@ -85,6 +85,9 @@ Represent failures with typed categories, such as:
 - provider_timeout
 - provider_rate_limit
 - invalid_model_output
+- insufficient_evidence
+- sensitive_data_blocked
+- data_screening_failed
 - patch_rejected
 - sandbox_start
 - validation_failed
@@ -95,4 +98,4 @@ Keep transport retries separate from repair attempts. A transient provider or re
 
 ## State persistence
 
-Persist state transitions, typed outcome, timestamps, provider usage, and safe artifact references in SQLite. Persist bounded redacted evidence only when needed by the report. Keep raw logs, full prompts, credentials and signed log URLs out of SQLite and artifacts. Candidate patches are local sensitive artifacts and are subject to secret screening, access restrictions and retention. A failure to persist a validated candidate prevents publication. Recovery must distinguish an interrupted local run from an ambiguous GitHub write, which requires remote reconciliation. Retention duration and local artifact cleanup UX are implementation decisions for M5.
+Persist allowlisted state transitions, typed outcomes, timestamps, verified identities, provider usage and safe artifact references in SQLite. Keep screened evidence needed by the report and the exact screened candidate in access-restricted local artifacts. A failure to persist a required validated result prevents publication. Recovery must distinguish an interrupted local run from an ambiguous GitHub write, which requires remote reconciliation. [Data lifetime and M5 retention](DATA_HANDLING.md#data-lifetime)
