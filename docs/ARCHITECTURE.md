@@ -29,7 +29,8 @@ The workflow and contracts below are proposed for M0 review. Milestones implemen
 flowchart TD
     A[Resolve failed CI attempt] --> B[Fetch and sanitize logs]
     B --> C[Produce validated diagnosis]
-    C --> D{Repair in scope and evidence sufficient?}
+    C -->|M2| R[Record report and outcome]
+    C -->|M3 for eligible repair| D{Repair in scope and evidence sufficient?}
     D -->|No| R[Record report and outcome]
     D -->|Yes| E[Generate and check diff]
     E --> F[Apply and validate in disposable workspace]
@@ -37,7 +38,7 @@ flowchart TD
     F -->|Checks passed| G[Persist validated result and report]
     E -->|Policy rejection| R
     F -->|Other failure| R
-    G -->|Separate explicit approval| H[Create scoped commit and recheck before writes]
+    G -->|M4 with separate explicit approval| H[Create scoped commit and recheck before writes]
 ```
 
 | Node | Validated input | Output or transition |
@@ -77,6 +78,16 @@ The application admits only screened, typed values and approved artifact referen
 
 ## Failure handling
 
+### Stage outcomes
+
+The coordinator is the sole writer of a run's logical state. Nodes return typed results and adapters return observations. A report can be read without resuming the workflow. Terminal outcomes for one stage do not grant authority for the next.
+
+| Stage | Successful completion | Other outcomes |
+|---|---|---|
+| Diagnosis (M2) | Durable diagnosis with screened evidence references | Ineligible CI attempt, insufficient evidence, policy block, typed execution or storage failure, cancellation or interruption. |
+| Repair and validation (M3) | Durable eligible candidate and result after confirmed cleanup and VM disposal | Patch or policy rejection, check failure with no eligible retry left, sandbox or cleanup failure, interruption or storage failure. An interrupted attempt never inherits a passing result. |
+| Publication (M4) | Confirmed PR identity and recorded status | Approval required or declined, stale target or invalid binding, rejected write, confirmed partial result, or ambiguous write. Partial and ambiguous states permit read-only reconciliation. Later writes require fresh approval. |
+
 Represent failures with typed categories, such as:
 - authentication
 - repository_not_found
@@ -98,4 +109,8 @@ Keep transport retries separate from repair attempts. A transient provider or re
 
 ## State persistence
 
-Persist allowlisted state transitions, typed outcomes, timestamps, verified identities, provider usage and safe artifact references in SQLite. Keep screened evidence needed by the report and the exact screened candidate in access-restricted local artifacts. A failure to persist a required validated result prevents publication. Recovery must distinguish an interrupted local run from an ambiguous GitHub write, which requires remote reconciliation. [Data lifetime and M5 retention](DATA_HANDLING.md#data-lifetime)
+Persist the run revision, allowlisted transition, typed outcome and attempt counters together in SQLite. Update against the expected prior revision so concurrent or stale results cannot replace newer state. Record verified identities, usage and safe artifact references. Keep screened report evidence and exact screened candidates in access-restricted local artifacts. Verify an artifact is durable before persisting an eligible reference to it. A crash before that transaction leaves no eligible result. Record write intent before each GitHub write and reconcile an uncertain effect before resuming. [Data lifetime and M5 retention](DATA_HANDLING.md#data-lifetime)
+
+## Observability contract
+
+Issue a local run ID at entry and carry it through stage transitions and safe adapter events. Emit stage, outcome, attempt or call ordinal when applicable, timestamp, elapsed duration and a typed error category. Record selection of fallback, budget exhaustion, usage availability, and cleanup or reconciliation status when applicable. The CLI renders the same safe outcome and any allowed report reference. Logs are operational evidence. SQLite is the durable authority for workflow and publication state. Event schema and CLI representation are specified in M1 within the [destination allowlist](DATA_HANDLING.md#allowed-destinations).

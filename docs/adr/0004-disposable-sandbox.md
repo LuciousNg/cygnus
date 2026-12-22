@@ -1,12 +1,12 @@
 # ADR 0004: Use disposable restricted workspaces for validation
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-22
 
 ## Context
 Validation commands execute repository-controlled code and may be malicious or destructive. The user's working tree must remain untouched.
 
-## Proposed decision
+## Decision
 
 Use one dedicated, disposable **Ubuntu Server 24.04 LTS amd64 VM per repair run**. The reference host is a patched, operator-controlled Linux hypervisor running KVM/libvirt. The execution host is the Ubuntu guest. Use Docker Engine with the standard OCI runtime (`runc`), cgroup v2, built-in Docker seccomp and enforcing Docker AppArmor. The rootful daemon is local to the guest and accessible only to the trusted worker. Every workload process runs with an explicit nonzero UID and GID. M3 qualifies and records the actual guest kernel, Engine, runtime and hypervisor versions. [Ubuntu virtualization](https://ubuntu.com/server/docs/how-to/virtualisation/libvirt/) · [Docker Engine on Ubuntu](https://docs.docker.com/engine/install/ubuntu/)
 

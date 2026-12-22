@@ -90,3 +90,15 @@ Goal: improve reliability, usability, and operational safety.
 Exit criteria: a clean install can follow the documented workflow against a controlled repository. The workflow reports provider usage and typed failure outcomes, enforces configured retention for local artifacts, and passes end-to-end and security acceptance tests.
 
 The [data handling scenarios](DATA_HANDLING.md#milestone-verification-scenarios) assign screening, fallback, publication and retention checks to M2–M5.
+
+## Evidence required at each milestone exit
+
+These are implementation acceptance criteria. M0 reviews the design and does not execute these checks.
+
+| Milestone | Observable result | Evidence to collect | Important failure cases |
+|---|---|---|---|
+| M1 | Fresh install from the committed lockfile. Installed CLI help works, valid config loads, invalid config exits nonzero, and a fake provider exercises the contract with correlated safe events. | Clean install transcript, CLI exit/status output, event examples, fake-provider tests and a Quality run with Ruff, mypy and mandatory Pytest collecting real tests. | Invalid config, credential leakage, unsupported provider configuration, missing tests and a failing required test. |
+| M2 | A controlled fixture and a supported GitHub attempt produce a durable screened diagnosis with verifiable evidence IDs and read-only credentials. | Reports tied to exact attempts, tests for the GitHub/data matrices, provider/model qualification results and call/deadline traces. | Wrong identity or attempt, insufficient evidence versus screening block, malformed response, unauthorized fallback, exhausted call budget and unknown usage. |
+| M3 | An allowed exact candidate passes the enrolled offline sandbox and becomes eligible only after source integrity, cleanup, VM disposal and durable storage are confirmed. | Qualified runtime inventory, candidate/plan/result binding, sandbox and patch matrix results, and proof the original working tree and index remain intact. | Scope traversal, manifest mismatch, source drift, timeout/resource limits, sensitive output, uncertain cleanup and interrupted persistence. |
+| M4 | An approved eligible candidate creates one repair branch and one reviewable PR in a controlled repository. The scoped commit parent and tree match the verified base and M3 result. | Approval record, reconstruction evidence, GitHub read/write audit and read-back of ref and PR identity. | Missing approval, stale target or attempt, altered candidate or tree, missing permission, ambiguous branch/PR responses and partial publication across invocations. |
+| M5 | A clean install follows the documented workflow on controlled repositories and exposes safe history, usage and retention behavior. | End-to-end/security results, expiry/disposal evidence, usage coverage and measured product outcomes for a declared cohort. | Unknown usage or incomplete cost estimates, expired or missing artifacts, provider disruptions, and unsafe debug or history output. |
