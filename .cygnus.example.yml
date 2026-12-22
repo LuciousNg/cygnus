@@ -1,0 +1,32 @@
+# Copy to .cygnus.yml for local use.
+# Never commit credentials or secrets in this file.
+
+llm:
+  provider: anthropic
+  model: CHANGE_ME
+  fallback:
+    enabled: false
+    provider: openai
+    model: CHANGE_ME
+
+github:
+  # Repository can be supplied as owner/name or through CLI options.
+  default_repository: ""
+
+agent:
+  max_retries: 2
+  confidence_threshold: 0.75
+
+sandbox:
+  runtime: docker
+  network_enabled: false
+  timeout_seconds: 600
+  memory_limit: "2g"
+  cpus: 2
+
+validation:
+  commands:
+    - "pytest"
+
+storage:
+  database_path: ".cygnus/runs.sqlite3"
