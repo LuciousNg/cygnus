@@ -77,9 +77,9 @@ Require every authorized check to pass under verified controls and require a dur
 | `timeout_seconds: 600`, `memory_limit: "2g"`, `cpus: 2` | State per-attempt units and scope. Document swap, PID, input, scratch, guest disk, output and cleanup controls, including which are fixed by policy. |
 
 ### GitHub writes
-- Verify repository identity, event origin, and base commit SHA.
-- Use narrowly scoped tokens.
-- Require explicit user approval before creating a PR.
+- Keep M2 read-only. M4 requires a verified latest failed attempt of a same-repository branch push, with the original target ref still at the verified patch base SHA.
+- Keep read and write credentials separate and scoped to the selected repository. Obtain the write credential only after valid approval and publication checks.
+- Require explicit approval before the scoped publication commit, repair branch push or PR creation. Recheck before the first remote write and before PR creation. Reconcile uncertain results read-only and require new confirmation for further writes in a later invocation. [GitHub publication policy](GITHUB_INTEGRATION.md#publication-sequence)
 - Never automatically merge in the initial product scope.
 
 ## Proposed patch and validation contract
@@ -121,5 +121,5 @@ Use controlled fixtures on the qualified VM. Record exact versions, effective po
 - Sandbox timeout and resource limits are enforced.
 - Sandbox has no Docker socket, no external network and no network opt-in.
 - Existing user changes are not staged or overwritten.
-- A run against a stale or mismatched commit is rejected.
+- A mismatched CI or patch identity is rejected. A moved or missing target or superseded attempt blocks publication, while verified historical logs remain eligible for read-only diagnosis.
 - GitHub write actions require an approved user action.

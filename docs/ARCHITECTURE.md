@@ -37,19 +37,19 @@ flowchart TD
     F -->|Checks passed| G[Persist validated result and report]
     E -->|Policy rejection| R
     F -->|Other failure| R
-    G -->|Separate explicit approval| H[Recheck target and publish PR]
+    G -->|Separate explicit approval| H[Create scoped commit and recheck before writes]
 ```
 
 | Node | Validated input | Output or transition |
 |---|---|---|
-| Resolve | User-selected repository and run ID | Immutable repository ID, run ID, attempt number, event, head ref and full head SHA. Stop if identity or eligibility checks fail. |
+| Resolve | User-selected repository and run ID, optionally an attempt number | Immutable CI identity and full head SHA. Record the origin ref when proved. Read-only eligibility and publication eligibility follow the [GitHub scope matrix](GITHUB_INTEGRATION.md#m2-and-m4-scope). |
 | Read evidence | Verified run and attempt | Bounded redacted excerpts with stable excerpt IDs, job identifiers and truncation markers. Missing usable evidence produces a report. |
 | Diagnose | Excerpts, permitted source context and prior redacted validation feedback | Structured diagnosis or insufficient-evidence outcome. M2 ends with this report. |
 | Generate patch | Validated diagnosis and bounded source context from the verified SHA | Unified diff associated with the diagnosis and full SHA. Enabled from M3. |
 | Check patch | Candidate diff, base snapshot and resolved policy | Approved local candidate or terminal policy rejection. |
 | Validate | Checked candidate and locally authorized validation plan | Per-command results and cleanup status. Passed checks and successful cleanup produce a validated result. Eligible check failures may return to Diagnose. |
 | Report | Outcome, bounded evidence and attempt summaries | Durable local report for successful and failed runs. A validated result may await publication. |
-| Publish | Validated result, exact publication target and explicit approval | PR identity or a typed publication outcome. Separate use case from M4. |
+| Publish | Validated result, exact publication target and explicit approval for this invocation | Scoped commit, initial repair ref and PR after the corresponding checks. Return PR identity or a typed publication outcome. [Publication sequence](GITHUB_INTEGRATION.md#publication-sequence) |
 
 Any node can terminate with a typed error. The coordinator records the stage and safe error category before returning a report if storage is available.
 
@@ -59,11 +59,11 @@ Each node returns a typed result. The coordinator owns transitions, counters and
 
 | State group | Fields and invariants |
 |---|---|
-| Identity | `run_id`, repository ID and slug, workflow run ID and attempt number, event, head ref and `base_commit_sha`. Identity is immutable once resolved. |
+| Identity | `run_id`, run-owning repository ID and slug, workflow run ID and attempt number, event, head repository ID when available, origin ref when proved, and CI head SHA. Identity is immutable once resolved. |
 | Evidence and diagnosis | Bounded excerpt references. Diagnosis includes summary, likely cause, evidence references, affected components, confidence in [0, 1] and a suggested next action. Validate evidence references against the supplied excerpts. Missing evidence or confidence below the configured threshold yields `insufficient_evidence`. |
-| Repair | Candidate artifact reference and digest, base SHA, policy revision, validation plan identity and per-attempt results. A validation result belongs to one exact candidate and plan. |
+| Repair | Candidate artifact reference and digest, patch base SHA, policy revision, validation plan and durable result identities. The result belongs to one exact candidate, base and plan. |
 | Control | Current stage, workflow outcome, repair attempts used and limit, elapsed time and typed error history. Each repair attempt starts from the verified base snapshot. |
-| Publication | Target base ref and SHA, approved candidate digest, operation state, head ref and PR identifier if known. Changes to approved inputs invalidate the approval. |
+| Publication | Approved PR base ref and expected SHA, repair ref and scoped head commit SHA when known, approval scope for the current invocation, write intents, operation state and PR identifier. Changes to approved inputs invalidate the approval. [Approval binding](GITHUB_INTEGRATION.md#publication-approval) |
 
 API credentials and raw logs stay outside workflow state. Model outputs never select executable commands or grant permissions.
 

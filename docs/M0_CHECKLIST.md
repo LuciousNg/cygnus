@@ -7,7 +7,8 @@ The documents below are ready for design review. Checkboxes record review and ac
 | Product and scope | [Product definition](PRODUCT.md), [requirements](REQUIREMENTS.md) |
 | Workflow, state and dependency boundaries | [Architecture](ARCHITECTURE.md), [module contracts](MODULE_DESIGN.md) |
 | Provider and stack | [Provider contract](MODULE_DESIGN.md#llm-provider), [technology stack](TECH_STACK.md) |
-| Patch and approval | [Security design](SECURITY.md), [GitHub integration](GITHUB_INTEGRATION.md) |
+| Patch safety | [Security design](SECURITY.md) |
+| GitHub milestone scope and approval | [M2/M4 behavior matrix](GITHUB_INTEGRATION.md#m2-and-m4-scope), [permissions](GITHUB_INTEGRATION.md#github-permissions), [approval and publication](GITHUB_INTEGRATION.md#publication-approval), [acceptance scenarios](GITHUB_INTEGRATION.md#m2-and-m4-acceptance-scenarios) |
 | Initial sandbox profile | [Proposed ADR 0004 and alternatives](adr/0004-disposable-sandbox.md), [refusal and publication gates](SECURITY.md#refusal-and-publication-gates), [sample configuration follow-up](SECURITY.md#sample-configuration-follow-up) |
 | Sandbox evidence | [Official documentation findings](SECURITY.md#verified-through-documentation), [M3 runtime evidence and refusal matrix](SECURITY.md#runtime-evidence-required) |
 | Significant decisions | [Modular monolith](adr/0001-modular-monolith.md), [provider abstraction](adr/0002-llm-provider-abstraction.md), [human approval](adr/0003-human-approved-pr.md), [disposable sandbox](adr/0004-disposable-sandbox.md) |

@@ -9,9 +9,9 @@
 
 ### FR-02: Repository and CI context
 - Support GitHub repositories as the first integration.
-- Identify a workflow run and its commit SHA.
+- Identify the repository, workflow run, selected attempt and exact CI commit SHA.
 - Retrieve relevant workflow/job logs and metadata.
-- Verify repository identity and commit context before processing.
+- Verify repository identity and commit context before processing. End M2 with a report using read-only GitHub credentials. [Run eligibility](GITHUB_INTEGRATION.md#m2-and-m4-scope)
 
 ### FR-03: Log handling
 - Normalize log data.
@@ -38,7 +38,8 @@
 - Preserve the original workspace.
 
 ### FR-07: GitHub output
-- Prepare a branch and Pull Request only after explicit user approval.
+- Require explicit approval for this invocation before creating a scoped publication commit, obtaining a write credential, publishing a repair branch or creating a Pull Request.
+- Publish only an eligible same-repository branch push using the exact approved candidate, validation result and target. Recheck the run, target and repair ref before writes. Allow read-only reconciliation and require confirmation before remaining writes in a later invocation. [Publication approval](GITHUB_INTEGRATION.md#publication-approval)
 - Include diagnosis, validation summary, and relevant run metadata in the PR.
 - Never merge automatically.
 

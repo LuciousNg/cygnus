@@ -43,7 +43,7 @@ Goal: diagnose a CI failure from sanitized logs.
 - [ ] Add bounded retry policy and error history.
 - [ ] Add unit and integration tests.
 
-Exit criteria: a controlled fixture and a supported GitHub run produce a schema-validated diagnosis and redacted report with evidence references. Tests cover insufficient evidence, redaction, malformed model output, wrong repository or attempt, and bounded provider calls.
+Exit criteria: a controlled fixture and a supported GitHub run produce a schema-validated diagnosis and redacted report with evidence references using read-only GitHub credentials. Tests cover the [M2 scope matrix](GITHUB_INTEGRATION.md#m2-and-m4-scope), insufficient evidence, redaction, malformed model output and bounded provider calls.
 
 ## M3 — Patch & Sandbox Engine
 Goal: generate and validate a safe patch.
@@ -66,14 +66,14 @@ Goal: deliver validated repairs as reviewable Pull Requests.
 
 - [ ] Implement authentication.
 - [ ] Verify repository, workflow run, and commit SHA.
-- [ ] Create temporary branch/worktree.
+- [ ] Present the exact candidate and require approval before preparing the publication commit or loading a write credential.
 - [ ] Apply only approved patch changes.
 - [ ] Commit scoped changes.
-- [ ] Create PR after explicit approval.
+- [ ] Push a new repair ref and create a PR after the required rechecks.
 - [ ] Include diagnosis and validation evidence.
 - [ ] Test permissions, stale runs, and API failures.
 
-Exit criteria: in a controlled repository, an approved validated candidate creates one reviewable PR without staging unrelated changes. Missing approval, stale targets and insufficient permissions are covered. An ambiguous API write can be reconciled without duplicating the PR.
+Exit criteria: in a controlled repository, an eligible and approved candidate from a same-repository branch push creates one reviewable PR without staging unrelated changes. Verify the [approval, stale attempt/target, permission and partial-write scenarios](GITHUB_INTEGRATION.md#m2-and-m4-acceptance-scenarios).
 
 ## M5 — Product Hardening
 Goal: improve reliability, usability, and operational safety.
