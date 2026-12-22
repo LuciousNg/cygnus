@@ -7,7 +7,9 @@ The documents below are ready for design review. Checkboxes record review and ac
 | Product and scope | [Product definition](PRODUCT.md), [requirements](REQUIREMENTS.md) |
 | Workflow, state and dependency boundaries | [Architecture](ARCHITECTURE.md), [module contracts](MODULE_DESIGN.md) |
 | Provider and stack | [Provider contract](MODULE_DESIGN.md#llm-provider), [technology stack](TECH_STACK.md) |
-| Patch, sandbox and approval | [Security design](SECURITY.md), [GitHub integration](GITHUB_INTEGRATION.md) |
+| Patch and approval | [Security design](SECURITY.md), [GitHub integration](GITHUB_INTEGRATION.md) |
+| Initial sandbox profile | [Proposed ADR 0004 and alternatives](adr/0004-disposable-sandbox.md), [refusal and publication gates](SECURITY.md#refusal-and-publication-gates), [sample configuration follow-up](SECURITY.md#sample-configuration-follow-up) |
+| Sandbox evidence | [Official documentation findings](SECURITY.md#verified-through-documentation), [M3 runtime evidence and refusal matrix](SECURITY.md#runtime-evidence-required) |
 | Significant decisions | [Modular monolith](adr/0001-modular-monolith.md), [provider abstraction](adr/0002-llm-provider-abstraction.md), [human approval](adr/0003-human-approved-pr.md), [disposable sandbox](adr/0004-disposable-sandbox.md) |
 | Milestone acceptance | [Roadmap](ROADMAP.md) |
 
@@ -37,6 +39,7 @@ Review the proposed same-repository push scope, the supported sandbox host profi
 - [ ] Secret handling and redaction policy defined.
 - [ ] Patch path and scope policy defined.
 - [ ] Sandbox isolation requirements defined.
+- [ ] Initial sandbox profile and refusal policy accepted for M3 qualification.
 - [ ] GitHub permissions and approval policy defined.
 
 ## Delivery
